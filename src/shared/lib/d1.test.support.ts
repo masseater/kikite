@@ -1,7 +1,7 @@
 import { makeD1 } from "@masseater.dev/d1-test";
 
 const testD1 = makeD1({
-  migrations: new URL("../migrations/", import.meta.url).href,
+  migrations: new URL("../../../migrations/", import.meta.url).href,
   tables: ["sessions"],
 });
 

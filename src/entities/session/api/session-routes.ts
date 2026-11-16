@@ -1,9 +1,9 @@
 import { Clock, Effect, Option, Schema, String as Str, pipe } from "effect";
 
-import { SESSIONS_PATH, SessionId, SessionListing, SessionRecord } from "#protocol";
+import type { StoreFailed } from "#/entities/session/model/store-failed.ts";
+import { SESSIONS_PATH, SessionId, SessionListing, SessionRecord } from "#/shared/api/index.ts";
 
 import { allRecords, listSessions, readSession, storeSession } from "./session-store.ts";
-import type { StoreFailed } from "./store-failed.ts";
 
 type Handler = (
   request: Request,

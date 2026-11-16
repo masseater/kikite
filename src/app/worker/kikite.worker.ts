@@ -3,6 +3,8 @@ import { runner } from "@r_masseater/workers-tracing/effect";
 import { DurableObject, env } from "cloudflare:workers";
 import { Duration, Effect, Logger, Option, Schedule } from "effect";
 
+import { researched, isSessionsPath, sessionRoutes } from "#/entities/session/index.ts";
+import { RESEARCH_PATH } from "#/shared/api/index.ts";
 import {
   API_PORT,
   INTERVIEWER_IDLE,
@@ -11,13 +13,10 @@ import {
   INTERVIEWER_STARTUP,
   TELEMETRY_SERVICE,
   TRACES_PATH,
-} from "#config";
-import { RESEARCH_PATH } from "#protocol";
+} from "#/shared/config/index.ts";
 
 import { down } from "./interviewer-down.ts";
 import type { InterviewerDown } from "./interviewer-down.ts";
-import { researched } from "./research-memory.ts";
-import { isSessionsPath, sessionRoutes } from "./session-routes.ts";
 
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 const runLogged = runner(logger);

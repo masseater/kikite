@@ -3,8 +3,8 @@ import { desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { Array as Arr, Effect, Option } from "effect";
 
-import { sessions } from "./sessions.table.ts";
-import { StoreFailed } from "./store-failed.ts";
+import { sessions } from "#/entities/session/model/sessions.table.ts";
+import { StoreFailed } from "#/entities/session/model/store-failed.ts";
 
 export type StoredSession = typeof sessions.$inferInsert;
 

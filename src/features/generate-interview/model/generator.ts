@@ -18,7 +18,7 @@ export class Generator extends Context.Service<
       tooling: Tooling,
     ) => Effect.Effect<string, GenerationFailed>;
   }
->()("kikite/server/generator") {}
+>()("kikite/features/generate-interview/model/generator") {}
 
 const agentStream = ({ prompt, model }: Generation): Stream.Stream<string, GenerationFailed> =>
   textStream({

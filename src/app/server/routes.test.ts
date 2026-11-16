@@ -3,6 +3,8 @@ import { Array as Arr, Effect, Layer, Option, Schema, Stream, pipe } from "effec
 import type { Cause } from "effect";
 import { HttpRouter } from "effect/http";
 
+import { GenerationFailed } from "#/features/generate-interview/index.test.support.ts";
+import { Generator } from "#/features/generate-interview/index.ts";
 import {
   CORRECTION_PATH,
   CorrectionRequest,
@@ -12,11 +14,14 @@ import {
   ResearchRequest,
   SUMMARY_PATH,
   SummaryRequest,
-} from "#protocol";
-import type { CorrectionBody, QuestionBody, ResearchBody, SummaryBody } from "#protocol";
+} from "#/shared/api/index.ts";
+import type {
+  CorrectionBody,
+  QuestionBody,
+  ResearchBody,
+  SummaryBody,
+} from "#/shared/api/index.ts";
 
-import { GenerationFailed } from "./generation-failed.ts";
-import { Generator } from "./generator.ts";
 import { routes } from "./routes.ts";
 
 type Generation = (typeof Generator.Service)["stream"] extends (generation: infer Input) => unknown

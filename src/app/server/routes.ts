@@ -2,12 +2,12 @@ import { Effect, Option, Schema, Stream, String as Str } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
 import {
-  CORRECTION_MODEL,
-  QUESTION_MODEL,
-  RESEARCH_MODEL,
-  RESEARCH_TOOLING,
-  SUMMARY_MODEL,
-} from "#config";
+  Generator,
+  correctionPrompt,
+  questionPrompt,
+  researchPrompt,
+  summaryPrompt,
+} from "#/features/generate-interview/index.ts";
 import {
   CORRECTION_PATH,
   Correction,
@@ -21,10 +21,14 @@ import {
   SUMMARY_PATH,
   Summary,
   SummaryRequest,
-} from "#protocol";
-
-import { Generator } from "./generator.ts";
-import { correctionPrompt, questionPrompt, researchPrompt, summaryPrompt } from "./prompts.ts";
+} from "#/shared/api/index.ts";
+import {
+  CORRECTION_MODEL,
+  QUESTION_MODEL,
+  RESEARCH_MODEL,
+  RESEARCH_TOOLING,
+  SUMMARY_MODEL,
+} from "#/shared/config/index.ts";
 
 type Failure = Readonly<{ _tag: string; message: string }>;
 type Response = HttpServerResponse.HttpServerResponse;

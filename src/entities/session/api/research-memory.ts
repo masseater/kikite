@@ -1,10 +1,10 @@
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
-import { ResearchAsk, ResearchRequest, SessionRecord } from "#protocol";
-import type { InterviewSummary } from "#protocol";
+import type { StoreFailed } from "#/entities/session/model/store-failed.ts";
+import { ResearchAsk, ResearchRequest, SessionRecord } from "#/shared/api/index.ts";
+import type { InterviewSummary } from "#/shared/api/index.ts";
 
 import { recentRecords } from "./session-store.ts";
-import type { StoreFailed } from "./store-failed.ts";
 
 const decodeAsk = Schema.decodeUnknownEffect(Schema.fromJsonString(ResearchAsk));
 const decodeRecord = Schema.decodeUnknownEffect(Schema.fromJsonString(SessionRecord));

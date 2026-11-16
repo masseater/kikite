@@ -5,7 +5,8 @@ import { Layer } from "effect";
 import type { HttpServerError } from "effect/http";
 import { HttpRouter } from "effect/http";
 
-import { agentGenerator } from "./generator.ts";
+import { agentGenerator } from "#/features/generate-interview/index.ts";
+
 import { routes } from "./routes.ts";
 
 const ANY_HOST = "0.0.0.0";

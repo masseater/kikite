@@ -2,14 +2,14 @@ import { describe, expect, it } from "@effect/vitest";
 import { Effect, MutableRef, Option, Schema } from "effect";
 import { afterAll, beforeEach, vi } from "vite-plus/test";
 
-import { ResearchAsk, ResearchRequest, SessionRecord } from "#protocol";
-import type { RecordedSession } from "#protocol";
+import { ResearchAsk, ResearchRequest, SessionRecord } from "#/shared/api/index.ts";
+import type { RecordedSession } from "#/shared/api/index.ts";
+import { closeDatabase, resetDatabase } from "#/shared/lib/d1.test.support.ts";
 
-import { closeDatabase, resetDatabase } from "./d1.test.support.ts";
 import { researched } from "./research-memory.ts";
 import { sessionRoutes } from "./session-routes.ts";
 
-vi.mock("cloudflare:workers", () => import("./d1.test.support.ts"));
+vi.mock("cloudflare:workers", () => import("#/shared/lib/d1.test.support.ts"));
 
 const ORIGIN = "https://kikite.test";
 const ID = "0b6f7c1e-2f3a-4d5b-8c9d-0e1f2a3b4c5d";
